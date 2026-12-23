@@ -300,13 +300,24 @@ export default function App() {
           return;
         }
 
+        const optionalRead = async <T,>(promise: Promise<T>, fallback: T): Promise<T> => {
+          try {
+            return await promise;
+          } catch {
+            return fallback;
+          }
+        };
+
         const [serviceDoc, mAuth, links, prefs, hist, pins] = await Promise.all([
-          loadMusicService(user.uid),
+          optionalRead(loadMusicService(user.uid), null),
           loadMusicAuth(user.uid),
-          loadLinkedAccounts(user.uid),
-          loadPlayerPreferences(user.uid),
-          loadListeningHistory(user.uid),
-          loadPinnedItems(user.uid),
+          optionalRead(loadLinkedAccounts(user.uid), []),
+          optionalRead(loadPlayerPreferences(user.uid), {
+            ownerId: user.uid,
+            ...DEFAULT_PREFERENCES,
+          }),
+          optionalRead(loadListeningHistory(user.uid), []),
+          optionalRead(loadPinnedItems(user.uid), []),
         ]);
         if (cancelled) return;
 
@@ -352,7 +363,18 @@ export default function App() {
         }
       } catch (err) {
         if (!cancelled) {
-          notify(err instanceof Error ? err.message : 'Failed to load MyLuLab account.', 'error');
+          let message = 'Failed to load MyLuLab account.';
+          if (err instanceof Error && err.message) {
+            try {
+              const parsed = JSON.parse(err.message) as { error?: string; path?: string };
+              message = parsed.path
+                ? `${parsed.error || 'Permission denied.'} (${parsed.path})`
+                : parsed.error || err.message;
+            } catch {
+              message = err.message;
+            }
+          }
+          notify(message, 'error');
         }
       } finally {
         if (!cancelled) setBootstrapping(false);
