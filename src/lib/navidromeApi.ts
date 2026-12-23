@@ -16,6 +16,12 @@ export interface ActiveSession extends NavidromeSessionInfo {
   sessionId: string;
 }
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '');
+
+function apiUrl(path: string): string {
+  return `${API_BASE}${path}`;
+}
+
 export class NavidromeApiError extends Error {
   status: number;
   code?: string;
@@ -54,7 +60,7 @@ async function requestJson<T>(
     headers['Content-Type'] = 'application/json';
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(apiUrl(path), {
     method: options.method ?? 'GET',
     headers,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
@@ -255,9 +261,11 @@ export function buildCoverUrl(
   size = 500
 ): string | null {
   if (!coverArtId || !streamTicket) return null;
-  return `/api/navidrome/cover/${encodeURIComponent(coverArtId)}?size=${size}&ticket=${encodeURIComponent(
-    streamTicket
-  )}`;
+  return apiUrl(
+    `/api/navidrome/cover/${encodeURIComponent(coverArtId)}?size=${size}&ticket=${encodeURIComponent(
+      streamTicket
+    )}`
+  );
 }
 
 export function buildStreamUrl(
@@ -272,5 +280,5 @@ export function buildStreamUrl(
   if (opts.format !== 'raw' && opts.maxBitRate > 0) {
     qs.set('maxBitRate', String(opts.maxBitRate));
   }
-  return `/api/navidrome/stream/${encodeURIComponent(songId)}?${qs.toString()}`;
+  return apiUrl(`/api/navidrome/stream/${encodeURIComponent(songId)}?${qs.toString()}`);
 }

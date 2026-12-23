@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Disc3, Eye, EyeOff, Loader2, Unplug } from 'lucide-react';
 import type { MusicAuthSummary } from '../types/music';
 
-const HERO_ROOM = '/src/assets/images/hero_listening_room_1797982724366.jpg';
+import HERO_ROOM from '../assets/images/hero_listening_room_1797982724366.jpg';
 
 interface NavidromeConnectProps {
   initialConfig?: MusicAuthSummary | null;

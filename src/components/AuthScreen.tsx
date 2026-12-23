@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 
-const AUTH_BACKDROP = '/src/assets/images/auth_studio_backdrop_1797982724111.jpg';
+import AUTH_BACKDROP from '../assets/images/auth_studio_backdrop_1797982724111.jpg';
 
 interface AuthScreenProps {
   onSignInGoogle: () => Promise<void>;
@@ -76,7 +76,7 @@ export function AuthScreen({
       <header className="w-full max-w-[1360px] mx-auto px-6 md:px-10 py-5 flex items-center justify-between gap-8">
         <div className="flex items-center gap-2.5 shrink-0">
           <img
-            src="/apple-touch-icon.png"
+            src={`${import.meta.env.BASE_URL}apple-touch-icon.png`}
             alt="Luna Lab Music"
             className="w-8 h-8 rounded-lg shadow-sm"
           />
@@ -309,7 +309,7 @@ export function AuthScreen({
                 </p>
               </div>
               <img
-                src="/apple-touch-icon.png"
+                src={`${import.meta.env.BASE_URL}apple-touch-icon.png`}
                 alt=""
                 className="w-11 h-11 rounded-xl shadow-md shrink-0"
               />

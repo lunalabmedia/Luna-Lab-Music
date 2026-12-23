@@ -78,7 +78,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <img
-                  src="/apple-touch-icon.png"
+                  src={`${import.meta.env.BASE_URL}apple-touch-icon.png`}
                   alt="Luna Lab Music icon"
                   className="w-12 h-12 rounded-2xl shadow-sm shrink-0"
                 />
@@ -147,7 +147,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <img
-                  src="/pwa-192x192.png"
+                  src={`${import.meta.env.BASE_URL}pwa-192x192.png`}
                   alt="Luna Lab Music icon"
                   className="w-12 h-12 rounded-2xl shadow-sm shrink-0"
                 />

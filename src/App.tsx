@@ -109,8 +109,8 @@ import { NowPlayingSheet } from './components/NowPlayingSheet';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 
-const HERO_BANNER = '/src/assets/images/hero_listening_room_1797982724366.jpg';
-const VINYL_DETAIL = '/src/assets/images/lunalab_vinyl_detail_1797982725367.jpg';
+import HERO_BANNER from './assets/images/hero_listening_room_1797982724366.jpg';
+import VINYL_DETAIL from './assets/images/lunalab_vinyl_detail_1797982725367.jpg';
 const MUSIC_HOST = 'music.lunalabmedia.dpdns.org';
 const MUSIC_SERVER_URL = `https://${MUSIC_HOST}`;
 
@@ -1133,7 +1133,7 @@ export default function App() {
           className="flex items-center gap-2.5 min-w-0"
         >
           <img
-            src="/apple-touch-icon.png"
+            src={`${import.meta.env.BASE_URL}apple-touch-icon.png`}
             alt="Luna Lab Music"
             className="w-7 h-7 rounded-lg shadow-xs shrink-0"
           />

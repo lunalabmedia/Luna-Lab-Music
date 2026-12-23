@@ -4,11 +4,22 @@ import App from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import './index.css';
 
-// Register service worker cleanly with automatic updates
-registerSW({ immediate: true });
-
 createRoot(document.getElementById('root')!).render(
   <ErrorBoundary>
     <App />
   </ErrorBoundary>
 );
+
+// Register service worker after mount so any SW error cannot block rendering
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+  try {
+    registerSW({
+      immediate: true,
+      onRegisterError(error) {
+        console.warn('Service worker registration skipped:', error);
+      },
+    });
+  } catch (error) {
+    console.warn('Service worker setup skipped:', error);
+  }
+}

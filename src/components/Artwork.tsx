@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Disc3 } from 'lucide-react';
 import { buildCoverUrl } from '../lib/navidromeApi';
 
-const FALLBACK_ART = '/src/assets/images/cover_placeholder_ambient_1797982723875.jpg';
+import FALLBACK_ART from '../assets/images/cover_placeholder_ambient_1797982723875.jpg';
 
 interface ArtworkProps {
   coverArtId?: string;

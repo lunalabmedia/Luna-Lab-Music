@@ -161,7 +161,7 @@ export function SettingsView({
         <div className="bg-white dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.10] rounded-2xl p-6 space-y-4 shadow-xs">
           <div className="flex items-center gap-3">
             <img
-              src="/apple-touch-icon.png"
+              src={`${import.meta.env.BASE_URL}apple-touch-icon.png`}
               alt="Luna Lab Music icon"
               className="w-10 h-10 rounded-xl shadow-xs shrink-0"
             />
