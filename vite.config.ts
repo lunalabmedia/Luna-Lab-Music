@@ -5,10 +5,16 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig(() => {
-  const rawBase = process.env.VITE_BASE_PATH?.trim() || '/';
-  const withLeading = rawBase.startsWith('/') || rawBase.startsWith('.') ? rawBase : `/${rawBase}`;
-  const base = withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+export default defineConfig(({ command }) => {
+  const envBase = process.env.VITE_BASE_PATH?.trim();
+  const base = envBase
+    ? `${envBase.startsWith('/') || envBase.startsWith('.') ? envBase : `/${envBase}`}`.replace(
+        /\/?$/,
+        '/'
+      )
+    : command === 'build'
+      ? './'
+      : '/';
   const escapedBase = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
   return {
@@ -55,7 +61,9 @@ export default defineConfig(() => {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           navigateFallbackDenylist:
-            base === '/' ? [/^\/api\//] : [/^\/api\//, new RegExp(`^${escapedBase}api/`)],
+            base === '/' || base.startsWith('.')
+              ? [/^\/api\//]
+              : [/^\/api\//, new RegExp(`^${escapedBase}api/`)],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

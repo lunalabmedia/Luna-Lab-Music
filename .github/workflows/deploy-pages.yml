@@ -31,35 +31,14 @@ jobs:
           if [ -f package-lock.json ]; then
             npm ci
           else
-            npm install
+            npm install --no-audit --no-fund
           fi
 
       - name: Configure GitHub Pages
-        id: pages
         uses: actions/configure-pages@v5
 
-      - name: Compute base path
-        id: base
-        env:
-          PAGES_BASE: ${{ steps.pages.outputs.base_path }}
-          REPO_NAME: ${{ github.event.repository.name }}
-          OWNER_PAGES: ${{ github.repository_owner }}.github.io
-        run: |
-          if [ -n "$PAGES_BASE" ]; then
-            echo "path=${PAGES_BASE%/}/" >> "$GITHUB_OUTPUT"
-          elif [ "$REPO_NAME" = "$OWNER_PAGES" ]; then
-            echo "path=/" >> "$GITHUB_OUTPUT"
-          else
-            echo "path=/${REPO_NAME}/" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Build static site
-        env:
-          VITE_BASE_PATH: ${{ steps.base.outputs.path }}
-        run: |
-          echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH"
-          npm run build:pages
-          head -n 40 dist/index.html
+        run: npm run build:pages
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
