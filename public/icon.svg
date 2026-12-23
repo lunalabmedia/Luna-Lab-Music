@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="lunaRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FA2D48" />
+      <stop offset="100%" stop-color="#D91C32" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#lunaRed)" />
+  <path
+    fill="#FFFFFF"
+    d="M276 118c20 42 54 64 90 92 22 17 28 52 12 80-8 14-18 22-26 24 10-22 6-46-12-62-16-14-36-22-48-24v102c0 48-38 86-86 86-38 0-70-24-82-58 26 20 68 18 92-12 20-25 18-62-6-84-6-6-13-10-20-13 24-6 48 2 62 18V118h24z"
+  />
+</svg>

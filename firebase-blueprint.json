@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "MyLuLabAccount": {
+      "title": "MyLuLab Account",
+      "description": "Shared core MyLuLab user profile and entitlement record read by Luna Lab Music.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountEmail": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9._\\-]+$" },
+        "avatarUrl": { "type": "string", "maxLength": 512 },
+        "theme": { "type": "string", "enum": ["light", "dark", "system"] },
+        "language": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "timezone": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "subscriptionPlan": { "type": "string", "enum": ["free", "plus", "studio", "family"] },
+        "plusGrantedByAdmin": { "type": "boolean" },
+        "canSwitchToPlus": { "type": "boolean" },
+        "accessCardUsed": { "type": "string", "maxLength": 32 }
+      },
+      "required": ["ownerId", "accountEmail", "displayName", "handle", "avatarUrl", "approvalStatus", "subscriptionPlan"]
+    },
+    "MusicAuth": {
+      "title": "MyLuLab Music Auth",
+      "description": "Shared Navidrome auto-login record provisioned or linked through MyLuLab.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "serverUrl": { "type": "string", "minLength": 8, "maxLength": 256, "pattern": "^https?://.+" },
+        "serverHost": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "password": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "assignedLibrary": { "type": "string", "maxLength": 80 },
+        "source": { "type": "string", "enum": ["provisioned", "linked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "serverUrl", "serverHost", "username", "password", "assignedLibrary", "source", "createdAt", "updatedAt"]
+    },
+    "ConnectedService": {
+      "title": "Connected MyLuLab Service",
+      "description": "SSO toggle and sync preferences for MyLuLab services including music.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "serviceKey": { "type": "string", "enum": ["portal", "home", "search", "music", "mail", "drive", "studio"] },
+        "enabled": { "type": "boolean" },
+        "syncData": { "type": "boolean" },
+        "notifications": { "type": "boolean" },
+        "lastUsedLabel": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "serviceKey", "enabled", "syncData", "notifications", "lastUsedLabel", "createdAt", "updatedAt"]
+    },
+    "LinkedAccount": {
+      "title": "Linked Service Account",
+      "description": "Standalone linked service record stored under MyLuLab.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "serviceKey": { "type": "string", "enum": ["portal", "home", "search", "music", "mail", "drive", "studio"] },
+        "externalEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "librarySummary": { "type": "string", "maxLength": 120 },
+        "planStatus": { "type": "string", "enum": ["included", "individual", "legacy-free"] },
+        "syncLibrary": { "type": "boolean" },
+        "consolidateBilling": { "type": "boolean" },
+        "linkedDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "serviceKey", "externalEmail", "displayLabel", "librarySummary", "planStatus", "syncLibrary", "consolidateBilling", "linkedDate", "createdAt", "updatedAt"]
+    },
+    "PlayerPreferences": {
+      "title": "Player Preferences",
+      "description": "Synced playback preferences for Luna Lab Music.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "volume": { "type": "number" },
+        "muted": { "type": "boolean" },
+        "shuffle": { "type": "boolean" },
+        "repeatMode": { "type": "string", "enum": ["off", "all", "one"] },
+        "maxBitRate": { "type": "number" },
+        "format": { "type": "string", "enum": ["raw", "mp3", "opus", "aac"] },
+        "scrobbleEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "volume", "muted", "shuffle", "repeatMode", "maxBitRate", "format", "scrobbleEnabled", "updatedAt"]
+    },
+    "ListeningHistoryEntry": {
+      "title": "Listening History Entry",
+      "description": "Recently played track synced across devices via MyLuLab.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "songId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "artist": { "type": "string", "maxLength": 200 },
+        "album": { "type": "string", "maxLength": 200 },
+        "albumId": { "type": "string", "maxLength": 128 },
+        "coverArt": { "type": "string", "maxLength": 128 },
+        "duration": { "type": "number" },
+        "suffix": { "type": "string", "maxLength": 24 },
+        "bitRate": { "type": "number" },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "songId", "title", "artist", "album", "albumId", "coverArt", "duration", "suffix", "bitRate", "playedAt"]
+    },
+    "PinnedItem": {
+      "title": "Pinned Item",
+      "description": "Album, playlist, or artist pinned to the Luna Lab Music sidebar.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["album", "playlist", "artist"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "coverArt": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "itemId", "itemType", "title", "subtitle", "coverArt", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/MyLuLabAccount" },
+      "description": "Core MyLuLab account & entitlements (approvalStatus, subscriptionPlan)."
+    },
+    "/users/{userId}/private/musicAuth": {
+      "schema": { "$ref": "#/entities/MusicAuth" },
+      "description": "Navidrome auto-login credentials provisioned or linked via MyLuLab."
+    },
+    "/users/{userId}/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ConnectedService" },
+      "description": "MyLuLab SSO toggles and sync settings (serviceId: music)."
+    },
+    "/users/{userId}/linkedAccounts/{linkId}": {
+      "schema": { "$ref": "#/entities/LinkedAccount" },
+      "description": "Standalone linked service records managed in MyLuLab."
+    },
+    "/users/{userId}/settings/{docId}": {
+      "schema": { "$ref": "#/entities/PlayerPreferences" },
+      "description": "Luna Lab Music synced playback preferences (docId: player)."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/ListeningHistoryEntry" },
+      "description": "Luna Lab Music synced listening history entries."
+    },
+    "/users/{userId}/pinned/{pinId}": {
+      "schema": { "$ref": "#/entities/PinnedItem" },
+      "description": "Luna Lab Music pinned albums, playlists, and artists."
+    }
+  }
+}

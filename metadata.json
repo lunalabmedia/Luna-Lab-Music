@@ -1,0 +1,6 @@
+{
+  "name": "Luna Lab Music",
+  "description": "MyLuLab music streaming client with unified account sign-in, synced playlists, lyrics, and listening history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
