@@ -1,13 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="lunaRed" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FA2D48" />
-      <stop offset="100%" stop-color="#D91C32" />
+    <linearGradient id="bg" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E53935"/>
+      <stop offset="1" stop-color="#D6281D"/>
+    </linearGradient>
+    <linearGradient id="fg" x1="64" y1="24" x2="64" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD4D2"/>
+      <stop offset="0.55" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFF5F4"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#lunaRed)" />
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="48" stroke="url(#fg)" stroke-width="4.5" fill="none"/>
   <path
-    fill="#FFFFFF"
-    d="M276 118c20 42 54 64 90 92 22 17 28 52 12 80-8 14-18 22-26 24 10-22 6-46-12-62-16-14-36-22-48-24v102c0 48-38 86-86 86-38 0-70-24-82-58 26 20 68 18 92-12 20-25 18-62-6-84-6-6-13-10-20-13 24-6 48 2 62 18V118h24z"
+    d="M84 36.5c0-1.4-1.2-2.4-2.6-2.1l-29.5 6.4c-1.1.2-1.9 1.2-1.9 2.3v33.5c-2.2-1-4.8-1.4-7.5-.9-5.5 1-9.4 5.2-8.7 9.4.7 4.2 5.7 6.8 11.2 5.8 5-.9 8.7-4.5 8.8-8.3V53.8l26.4-5.7v21.6c-2.2-1-4.8-1.4-7.5-.9-5.5 1-9.4 5.2-8.7 9.4.7 4.2 5.7 6.8 11.2 5.8 5-.9 8.8-4.6 8.8-8.5V36.5z"
+    fill="url(#fg)"
   />
 </svg>
